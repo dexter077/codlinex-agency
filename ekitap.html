@@ -1,0 +1,717 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Ücretsiz E-Kitap: Yapay Zekaya Görünmek | CodLinex</title>
+<meta name="description" content="ChatGPT ve Perplexity işletme önerirken sitenizi okuyor. 5 adımda yapay zeka görünürlüğü — ücretsiz rehber."/>
+<meta property="og:title" content="Yapay Zekaya Görünmek — Ücretsiz Rehber | CodLinex"/>
+<meta property="og:description" content="ChatGPT ve Perplexity işletme önerirken sitenizi okuyor. 5 adımda kontrol edin."/>
+<meta property="og:image" content="https://www.codlinex.com/og-image.png"/>
+<meta property="og:type" content="article"/>
+<link rel="canonical" href="https://www.codlinex.com/ekitap"/>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700;800&family=Literata:opsz,wght@7..72,400;7..72,500;7..72,600&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+
+:root{
+  /* kağıt — yeşile çalan beyaz, seçilmiş nötr */
+  --paper:#F6F8F6; --page:#FFFFFF; --ink:#0B0F0E; --muted:#5C6B64;
+  --accent:#1E7A4C; --accent-soft:#E4F0E9; --rule:#DDE5E0; --hair:#EDF1EE;
+  /* ıraksayan ölçek: sıcak ← nötr → marka yeşili (doğrulandı) */
+  --sev-bad:#B23A28; --sev-mid:#8A9490; --sev-good:#1E7A4C;
+  --jacket:#0B0F0E; --jacket-ink:#EDF2EF; --jacket-muted:#93A39B; --jacket-accent:#7DC596;
+  --f-d:"Plus Jakarta Sans","Segoe UI",system-ui,sans-serif;
+  --f-b:"Literata",Georgia,serif;
+  --f-m:"JetBrains Mono",ui-monospace,Consolas,monospace;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --paper:#0B0F0E; --page:#121917; --ink:#EDF2EF; --muted:#93A39B;
+    --accent:#7DC596; --accent-soft:#15221C; --rule:#22302A; --hair:#1A2622;
+    --sev-bad:#E0674E; --sev-mid:#6E7B75; --sev-good:#3FB57A;
+    --jacket:#060908; --jacket-ink:#EDF2EF; --jacket-muted:#93A39B; --jacket-accent:#7DC596;
+  }
+}
+:root[data-theme="dark"]{
+  --paper:#0B0F0E; --page:#121917; --ink:#EDF2EF; --muted:#93A39B;
+  --accent:#7DC596; --accent-soft:#15221C; --rule:#22302A; --hair:#1A2622;
+  --sev-bad:#E0674E; --sev-mid:#6E7B75; --sev-good:#3FB57A;
+  --jacket:#060908; --jacket-ink:#EDF2EF; --jacket-muted:#93A39B; --jacket-accent:#7DC596;
+}
+
+*{box-sizing:border-box}
+body{
+  margin:0; background:var(--paper); color:var(--ink);
+  font-family:var(--f-b); font-size:17px; line-height:1.72;
+  -webkit-font-smoothing:antialiased; font-optical-sizing:auto;
+}
+h1,h2,h3,.kicker,.plate,.num{font-family:var(--f-d); text-wrap:balance}
+p{margin:0 0 1.15rem}
+strong{font-weight:600}
+a{color:var(--accent); text-underline-offset:3px}
+:focus-visible{outline:2px solid var(--accent); outline-offset:3px}
+
+/* ═══ KAPAK — kitap ceketi: koyu, tam genişlik ═══ */
+.jacket{
+  background:
+    radial-gradient(circle at 80% 10%, rgba(125,197,150,.18), transparent 32%),
+    radial-gradient(circle at 0% 90%, rgba(125,197,150,.10), transparent 30%),
+    var(--jacket);
+  color:var(--jacket-ink); min-height:100vh; display:flex; align-items:center;
+  padding:clamp(3.5rem,10vw,7rem) 0 clamp(3rem,8vw,5rem);
+}
+.inner{max-width:730px; margin:0 auto; padding:0 clamp(1.15rem,5vw,2.2rem)}
+.mark{
+  font-family:var(--f-m); font-size:.72rem; letter-spacing:.22em;
+  text-transform:uppercase; color:var(--jacket-accent); margin-bottom:2.4rem;
+}
+.jacket h1{
+  font-size:clamp(2.3rem,7vw,4rem); line-height:1.02; letter-spacing:-.035em;
+  font-weight:800; margin:0 0 1.3rem; max-width:15ch;
+}
+.jacket .dek{
+  font-size:clamp(1rem,2.2vw,1.16rem); color:var(--jacket-muted);
+  line-height:1.62; max-width:52ch; margin:0;
+}
+
+/* makinenin gördüğü — kapağın tezi, tek cesur hamle */
+.parse{
+  margin-top:clamp(2.4rem,6vw,3.4rem); border:1px solid #22302A;
+  background:#0E1412; font-family:var(--f-m); font-size:.8rem; line-height:2;
+  box-shadow:0 24px 60px rgba(0,0,0,.18);
+}
+.parse-h{
+  padding:.6rem .95rem; border-bottom:1px solid #22302A; color:var(--jacket-muted);
+  font-size:.68rem; letter-spacing:.14em; text-transform:uppercase;
+  display:flex; justify-content:space-between; gap:1rem;
+}
+.parse-b{padding:.85rem .95rem; overflow-x:auto}
+.pr{display:flex; gap:.7rem; white-space:nowrap}
+.pk{color:var(--jacket-muted); min-width:16ch}
+.pv-null{color:#E0674E}
+.pv-ok{color:var(--jacket-accent)}
+.jacket .meta{
+  margin-top:2.2rem; padding-top:1.15rem; border-top:1px solid #22302A;
+  font-family:var(--f-m); font-size:.74rem; color:var(--jacket-muted);
+  display:flex; flex-wrap:wrap; gap:.35rem 1.5rem;
+}
+
+.cover-title{
+  display:inline-block; margin-bottom:1.4rem; padding:.4rem .7rem;
+  border:1px solid #22302A; color:var(--jacket-accent); font-family:var(--f-m);
+  font-size:.72rem; letter-spacing:.14em; text-transform:uppercase;
+}
+
+/* ═══ İÇİNDEKİLER ═══ */
+.toc-page{background:linear-gradient(180deg,rgba(30,122,76,.05),transparent 42%),var(--page)}
+.toc-list{list-style:none; padding:0; margin:1.6rem 0 0; border-top:1px solid var(--rule);
+  font-family:var(--f-d)}
+.toc-list li{display:flex; gap:1rem; align-items:center; padding:1rem 0; border-bottom:1px solid var(--hair)}
+.toc-list span{font-family:var(--f-m); font-size:.78rem; color:var(--accent); min-width:2.4rem}
+.toc-list a{color:var(--ink); text-decoration:none; font-weight:700; letter-spacing:-.01em}
+.toc-list a:hover{color:var(--accent)}
+
+/* ═══ SAYFALAR ═══ */
+main{padding:clamp(2rem,5vw,3.5rem) 0}
+.page{
+  max-width:730px; margin:0 auto clamp(1.6rem,4vw,2.4rem);
+  background:var(--page); border:1px solid var(--rule);
+  padding:clamp(1.8rem,5vw,3.2rem) clamp(1.3rem,5vw,3.2rem) clamp(1.6rem,4vw,2.6rem);
+  position:relative; box-shadow:0 20px 70px rgba(11,15,14,.035);
+}
+.folio{
+  position:absolute; top:clamp(1.1rem,3vw,1.6rem); right:clamp(1.3rem,5vw,3.2rem);
+  font-family:var(--f-m); font-size:.7rem; color:var(--muted);
+  font-variant-numeric:tabular-nums;
+}
+.kicker{
+  font-family:var(--f-m); font-size:.7rem; letter-spacing:.16em;
+  text-transform:uppercase; color:var(--accent); margin:0 0 .8rem;
+}
+h2{font-size:clamp(1.45rem,3.4vw,1.95rem); line-height:1.18; letter-spacing:-.022em; font-weight:700; margin:0 0 1rem}
+h3{font-family:var(--f-d); font-size:.95rem; font-weight:700; margin:1.5rem 0 .4rem; letter-spacing:.01em}
+
+/* adım numarası — sıralama etkiye göre, bilgi taşıyor */
+.plate{
+  display:inline-block; font-size:.7rem; font-weight:800; letter-spacing:.14em;
+  color:var(--accent); border:1px solid var(--accent); padding:.22rem .55rem;
+  margin-bottom:.9rem; font-variant-numeric:tabular-nums;
+}
+
+/* ═══ KONTROL BLOĞU — etiket kenarda oturuyor (fieldset hissi) ═══ */
+.verify{border:1px solid var(--rule); margin:1.5rem 0; position:relative; padding:1.5rem 1.15rem 1.1rem;
+  background:linear-gradient(180deg,rgba(30,122,76,.035),transparent)}
+.verify::before{
+  content:attr(data-label); position:absolute; top:-.58rem; left:1rem;
+  background:var(--page); padding:0 .5rem; font-family:var(--f-m);
+  font-size:.66rem; letter-spacing:.14em; text-transform:uppercase; color:var(--accent);
+}
+.verify p{margin:0 0 .55rem; font-size:.95rem; line-height:1.6}
+.verify p:last-child{margin-bottom:0}
+code{
+  font-family:var(--f-m); font-size:.87em; background:var(--accent-soft);
+  padding:.12rem .38rem; word-break:break-word; border-radius:3px;
+}
+pre{
+  background:var(--paper); border:1px solid var(--rule);
+  padding:1rem 1.05rem; overflow-x:auto; margin:1.1rem 0;
+  font-family:var(--f-m); font-size:.82rem; line-height:1.65; border-radius:6px;
+}
+pre code{background:none; padding:0; font-size:1em}
+
+.caution{border-top:2px solid var(--sev-bad); background:var(--paper); padding:.95rem 1.1rem; margin:1.4rem 0; font-size:.94rem}
+.caution b{color:var(--sev-bad); font-family:var(--f-d)}
+
+/* ═══ GRAFİKLER ═══ */
+figure{margin:1.6rem 0}
+figcaption{font-family:var(--f-m); font-size:.7rem; letter-spacing:.1em; text-transform:uppercase; color:var(--muted); margin-bottom:.75rem}
+.srcnote{font-size:.78rem; color:var(--muted); margin-top:.6rem; font-family:var(--f-b)}
+
+/* yığılmış çubuk — 2px yüzey boşluğu, uçlar yuvarlatılmış */
+.bandbar{display:flex; gap:2px; height:34px; margin-bottom:.7rem}
+.seg{position:relative; transition:filter .15s}
+.seg:first-child{border-radius:4px 0 0 4px}
+.seg:last-child{border-radius:0 4px 4px 0}
+.seg:hover{filter:brightness(1.12)}
+.bandkey{display:flex; flex-wrap:wrap; gap:.35rem 1.3rem; font-size:.85rem}
+.bandkey span{display:flex; align-items:center; gap:.45rem; color:var(--muted)}
+.dot{width:9px; height:9px; border-radius:2px; flex:none}
+.bandkey b{color:var(--ink); font-variant-numeric:tabular-nums; font-family:var(--f-d); font-weight:700}
+
+/* yatay çubuklar — tek renk, büyüklük */
+.bars{display:flex; flex-direction:column; gap:.75rem}
+.bar{display:grid; grid-template-columns:1fr; gap:.28rem}
+.bar .lab{display:flex; justify-content:space-between; gap:1rem; font-size:.9rem}
+.bar .lab b{font-family:var(--f-d); font-variant-numeric:tabular-nums; color:var(--accent)}
+.track{height:9px; background:var(--hair); border-radius:4px; overflow:hidden}
+.fill{height:100%; background:var(--accent); border-radius:4px; transition:filter .15s}
+.bar:hover .fill{filter:brightness(1.1)}
+
+/* ═══ KONTROL LİSTESİ ═══ */
+.checklist{list-style:none; padding:0; margin:1.3rem 0 0}
+.checklist li{display:flex; gap:.85rem; align-items:flex-start; padding:.7rem 0; border-bottom:1px solid var(--hair); font-size:.97rem; line-height:1.55}
+.checklist li:last-child{border-bottom:none}
+.tick{flex:none; width:1.1rem; height:1.1rem; border:1.5px solid var(--accent); margin-top:.3rem}
+
+/* ═══ KAPANIŞ ═══ */
+.close{background:
+    radial-gradient(circle at 85% 15%, rgba(125,197,150,.16), transparent 30%),
+    var(--jacket); color:var(--jacket-ink); padding:clamp(3rem,8vw,5rem) 0 clamp(2.4rem,6vw,3.5rem)}
+.close h2{color:var(--jacket-ink); margin-bottom:.9rem;
+  font-size:clamp(1.9rem,5.5vw,3rem); line-height:1.08; letter-spacing:-.035em;
+  font-weight:800; max-width:18ch}
+.close p{color:var(--jacket-muted); max-width:50ch}
+.cta-url{
+  display:inline-block; margin-top:1.4rem; text-decoration:none; font-family:var(--f-m); font-size:1.02rem;
+  color:var(--jacket); background:var(--jacket-accent); padding:.85rem 1.5rem; font-weight:500;
+}
+.colophon{
+  margin-top:2.6rem; padding-top:1.2rem; border-top:1px solid #22302A;
+  font-family:var(--f-m); font-size:.71rem; color:var(--jacket-muted); line-height:2;
+}
+
+@media (prefers-reduced-motion:no-preference){
+  .reveal{animation:rise .7s cubic-bezier(.2,.75,.25,1) backwards}
+  .reveal:nth-child(1){animation-delay:.05s}
+  .reveal:nth-child(2){animation-delay:.16s}
+  .reveal:nth-child(3){animation-delay:.28s}
+  .reveal:nth-child(4){animation-delay:.42s}
+  @keyframes rise{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+}
+
+/* ═══ PDF / BASKI ═══ */
+@media print{
+  @page{size:A4; margin:18mm 16mm}
+  html{scroll-behavior:smooth;scroll-behavior:auto}
+  body{background:#fff; color:#000; font-size:11.5pt; line-height:1.55}
+  .jacket,.close{min-height:100vh; print-color-adjust:exact; -webkit-print-color-adjust:exact}
+  .jacket{page-break-after:always; break-after:page}
+  .close{page-break-before:always; break-before:page}
+  .parse{print-color-adjust:exact; -webkit-print-color-adjust:exact}
+  main{padding:0}
+  .page{max-width:none; width:100%; border:none; margin:0; padding:0;
+    box-shadow:none; background:#fff; page-break-after:always; break-after:page}
+  .page:last-child{page-break-after:auto; break-after:auto}
+  .folio{top:0; right:0}
+  pre,figure,.verify,.caution,.bandbar,.bars{page-break-inside:avoid; break-inside:avoid}
+  a{color:#000; text-decoration:none}
+  .toc-list a{color:#000}
+  .cta-url{color:#000; background:#7DC596}
+}
+
+/* ═══ KAPI ═══ */
+#gate{position:fixed;inset:0;z-index:50;background:var(--jacket);color:var(--jacket-ink);
+  overflow-y:auto;display:flex;align-items:center;justify-content:center;
+  padding:clamp(1.2rem,5vw,3rem) clamp(1.15rem,5vw,2.2rem)}
+#gate .box{width:100%;max-width:440px}
+#gate .mark{margin-bottom:1.8rem}
+#gate h1{font-family:var(--f-d);font-size:clamp(1.7rem,5vw,2.4rem);line-height:1.1;
+  letter-spacing:-.03em;font-weight:800;margin:0 0 .9rem}
+#gate .dek{color:var(--jacket-muted);font-size:1rem;line-height:1.6;margin:0 0 1.8rem}
+#gate .peek{border:1px solid #22302A;padding:1rem 1.1rem;margin-bottom:1.8rem;
+  font-size:.9rem;color:var(--jacket-muted);line-height:1.75}
+#gate .peek b{color:var(--jacket-ink);font-family:var(--f-d);font-size:.8rem;
+  letter-spacing:.1em;text-transform:uppercase;display:block;margin-bottom:.5rem}
+#gate .peek ul{margin:0;padding-left:1.1rem}
+form{display:flex;flex-direction:column;gap:.9rem}
+.row2{display:grid;grid-template-columns:1fr;gap:.9rem}
+@media(min-width:420px){.row2{grid-template-columns:1fr 1fr}}
+.field label{display:block;font-family:var(--f-m);font-size:.7rem;letter-spacing:.1em;
+  text-transform:uppercase;color:var(--jacket-muted);margin-bottom:.4rem}
+.field label .opt{text-transform:none;letter-spacing:0;opacity:.65}
+.field input,.field select{width:100%;background:#0E1412;border:1px solid #22302A;
+  color:var(--jacket-ink);padding:.72rem .85rem;font-family:var(--f-b);font-size:.98rem;border-radius:0}
+.field input:focus,.field select:focus{outline:none;border-color:var(--jacket-accent)}
+.field select{appearance:none;cursor:pointer}
+#gate button{margin-top:.5rem;background:var(--jacket-accent);color:var(--jacket);
+  border:none;padding:.95rem 1rem;font-family:var(--f-d);font-weight:800;font-size:1rem;
+  cursor:pointer;letter-spacing:-.01em}
+#gate button:hover{filter:brightness(1.06)}
+#gate button:disabled{opacity:.6;cursor:default}
+#err{color:#E0674E;font-size:.88rem;margin:0;display:none}
+#gate .fine{font-size:.78rem;color:var(--jacket-muted);line-height:1.6;margin:.3rem 0 0}
+#doc{display:none}
+#doc.open{display:block}
+body.locked{overflow:hidden}
+</style>
+</head>
+<body>
+
+<div id="gate">
+  <div class="box">
+    <div class="mark">CodLinex &middot; &Uuml;cretsiz Rehber</div>
+    <h1>Yapay Zekaya G&ouml;r&uuml;nmek</h1>
+    <p class="dek">ChatGPT ve Perplexity i&#351;letme &ouml;nerirken sitenizi okuyor.
+    Bu rehberdeki be&#351; ad&#305;m&#305; kendi sitenizde kontrol edebilirsiniz.</p>
+
+    <div class="peek">
+      <b>&#304;&ccedil;inde ne var</b>
+      <ul>
+        <li>60 i&#351;letme sitesinin taranm&#305;&#351; g&ouml;r&uuml;n&uuml;rl&uuml;k verisi</li>
+        <li>5 ad&#305;m, her birinde &ldquo;kendiniz kontrol edin&rdquo; komutu</li>
+        <li>15 dakikal&#305;k kendi kendine denetim listesi</li>
+      </ul>
+    </div>
+
+    <form id="lead" novalidate>
+      <div class="row2">
+        <div class="field">
+          <label for="f-ad">Ad</label>
+          <input id="f-ad" type="text" autocomplete="given-name" required/>
+        </div>
+        <div class="field">
+          <label for="f-soyad">Soyad</label>
+          <input id="f-soyad" type="text" autocomplete="family-name" required/>
+        </div>
+      </div>
+      <div class="field">
+        <label for="f-email">E-posta</label>
+        <input id="f-email" type="email" autocomplete="email" placeholder="ornek@isletmeniz.com" required/>
+      </div>
+      <div class="field">
+        <label for="f-sektor">Sekt&ouml;r <span class="opt">(opsiyonel)</span></label>
+        <select id="f-sektor">
+          <option value="">Se&ccedil;iniz&hellip;</option>
+          <option>Sa&#287;l&#305;k / klinik</option>
+          <option>G&uuml;zellik / bak&#305;m</option>
+          <option>Restoran / kafe</option>
+          <option>Emlak</option>
+          <option>E-ticaret / perakende</option>
+          <option>Hukuk / muhasebe / dan&#305;&#351;manl&#305;k</option>
+          <option>E&#287;itim</option>
+          <option>Otomotiv</option>
+          <option>&#304;n&#351;aat / teknik servis</option>
+          <option>Ajans / yaz&#305;l&#305;m</option>
+          <option>Di&#287;er</option>
+        </select>
+      </div>
+      <p id="err">L&uuml;tfen ad, soyad ve ge&ccedil;erli bir e-posta girin.</p>
+      <button type="submit" id="go">Rehberi A&ccedil;</button>
+      <p class="fine">E-postan&#305;z&#305; yaln&#305;zca bu rehber ve talep ederseniz kendi
+      g&ouml;r&uuml;n&uuml;rl&uuml;k raporunuz i&ccedil;in kullan&#305;r&#305;z. &Uuml;&ccedil;&uuml;nc&uuml; tarafla payla&#351;may&#305;z.</p>
+    </form>
+  </div>
+</div>
+
+<div id="doc">
+<!-- ═══════════ KAPAK ═══════════ -->
+<div class="jacket">
+  <div class="inner">
+    <div class="mark reveal">CodLinex · Ücretsiz Rehber</div>
+    <div class="cover-title reveal">Yapay Zekaya Görünmek</div>
+    <h1 class="reveal">Yapay zeka sitenizi okuyamıyorsa, sizi öneremez.</h1>
+    <p class="dek reveal">ChatGPT, Perplexity ve Google AI artık kullanıcıya doğrudan
+    işletme öneriyor — ve bunu yaparken web sitenizi okuyup değerlendiriyor. Bu
+    rehberdeki beş adımın hepsini kendi sitenizde kontrol edebilirsiniz.</p>
+
+    <div class="parse reveal">
+      <div class="parse-h"><span>makinenin gördüğü</span><span>ortalama bir işletme sitesi</span></div>
+      <div class="parse-b">
+        <div class="pr"><span class="pk">isletme_adi</span><span class="pv-ok">"Örnek İşletme"</span></div>
+        <div class="pr"><span class="pk">marka_kimligi</span><span class="pv-null">tanımsız</span></div>
+        <div class="pr"><span class="pk">adres</span><span class="pv-null">tanımsız</span></div>
+        <div class="pr"><span class="pk">calisma_saatleri</span><span class="pv-null">tanımsız</span></div>
+        <div class="pr"><span class="pk">hizmetler</span><span class="pv-null">tanımsız</span></div>
+        <div class="pr"><span class="pk">sss</span><span class="pv-null">tanımsız</span></div>
+      </div>
+    </div>
+
+    <div class="meta">
+      <span>5 adım</span><span>~12 dakika</span><span>Ağustos 2026</span>
+    </div>
+  </div>
+</div>
+
+<main>
+
+<!-- ═══ 1 — NE DEĞİŞTİ ═══ -->
+<article class="page toc-page" id="icindekiler">
+  <div class="folio">00</div>
+  <p class="kicker">İçindekiler</p>
+  <h2>Bu rehberde neler var?</h2>
+  <p>Rehber, işletme sitelerinin yapay zeka sistemleri tarafından daha anlaşılır
+  hâle gelmesi için uygulanabilir beş temel adıma ayrılmıştır.</p>
+  <ol class="toc-list">
+    <li><span>01</span><a href="#bolum-1">Arama artık iki yerde oluyor</a></li>
+    <li><span>02</span><a href="#bolum-2">Yapay zeka botlarına kapıyı açın</a></li>
+    <li><span>03</span><a href="#bolum-3">Marka kimliğinizi tanımlayın</a></li>
+    <li><span>04</span><a href="#bolum-4">llms.txt dosyası ekleyin</a></li>
+    <li><span>05</span><a href="#bolum-5">Sık sorulan soruları makine okuyabilsin</a></li>
+    <li><span>06</span><a href="#bolum-6">İçeriği alıntılanabilir yazın</a></li>
+    <li><span>07</span><a href="#bolum-7">Kendi sitenizi 15 dakikada denetleyin</a></li>
+  </ol>
+</article>
+
+<article class="page" id="bolum-1">
+  <div class="folio">01</div>
+  <p class="kicker">Ne değişti</p>
+  <h2>Arama artık iki yerde oluyor</h2>
+  <p>On yıldır tek bir soru vardı: <em>“Google'da kaçıncı sıradayım?”</em> Artık
+  ikinci bir soru var ve çoğu işletme cevabını bilmiyor: <strong>“Bir kullanıcı
+  yapay zekaya benim sektörümü sorduğunda ben çıkıyor muyum?”</strong></p>
+  <p>Fark önemli. Google bir <em>bağlantı listesi</em> döndürür — sıralamada
+  aşağıdaysanız bile tıklanma şansınız vardır. Yapay zeka ise <em>tek bir cevap</em>
+  verir. O cevapta yoksanız, ikinci sayfa diye bir şey yok.</p>
+
+  <figure>
+    <figcaption>60 işletme sitesinin yapay zeka görünürlük skoru</figcaption>
+    <div class="bandbar" role="img" aria-label="Kritik %22, temel var %60, iyi %18">
+      <div class="seg" style="width:22%;background:var(--sev-bad)" title="Kritik (0–35): 13 işletme, %22"></div>
+      <div class="seg" style="width:60%;background:var(--sev-mid)" title="Temel var, eksik (36–67): 36 işletme, %60"></div>
+      <div class="seg" style="width:18%;background:var(--sev-good)" title="İyi (68+): 11 işletme, %18"></div>
+    </div>
+    <div class="bandkey">
+      <span><i class="dot" style="background:var(--sev-bad)"></i>Kritik <b>%22</b></span>
+      <span><i class="dot" style="background:var(--sev-mid)"></i>Temel var, eksik <b>%60</b></span>
+      <span><i class="dot" style="background:var(--sev-good)"></i>İyi <b>%18</b></span>
+    </div>
+    <p class="srcnote">Medyan skor 53,5 / 100. Ağustos 2026'da 75 site tarandı,
+    60'ında geçerli ölçüm alındı.</p>
+  </figure>
+
+  <figure>
+    <figcaption>Sitelerde en sık eksik olan tanımlar</figcaption>
+    <div class="bars">
+      <div class="bar"><div class="lab"><span>Marka kimliği tanımı</span><b>%83</b></div><div class="track"><div class="fill" style="width:83%"></div></div></div>
+      <div class="bar"><div class="lab"><span>AI keşif dosyaları</span><b>%73</b></div><div class="track"><div class="fill" style="width:73%"></div></div></div>
+      <div class="bar"><div class="lab"><span>llms.txt</span><b>%60</b></div><div class="track"><div class="fill" style="width:60%"></div></div></div>
+      <div class="bar"><div class="lab"><span>Yapılandırılmış veri</span><b>%53</b></div><div class="track"><div class="fill" style="width:53%"></div></div></div>
+    </div>
+  </figure>
+
+  <p>Bu kötü bir haber gibi görünüyor ama tersi doğru: <strong>eksiklerin çoğu
+  teknik olarak küçük.</strong> Rakiplerinizin de yapmadığı anlamına geliyor — şu
+  an öne geçmek, iki yıl sonra öne geçmekten çok daha ucuz.</p>
+</article>
+
+<!-- ═══ 2 — ADIM 1 ═══ -->
+<article class="page" id="bolum-2">
+  <div class="folio">02</div>
+  <span class="plate">ADIM 1</span>
+  <h2>Yapay zeka botlarına kapıyı açın</h2>
+  <p>Sitenizin kökünde <code>robots.txt</code> adlı bir dosya vardır ve hangi
+  botların siteyi okuyabileceğini söyler. Birçok site farkında olmadan yapay zeka
+  botlarını engelliyor — bazen tema varsayılanı, bazen “botları kapatalım” diye
+  verilmiş eski bir karar yüzünden.</p>
+
+  <div class="verify" data-label="Kendiniz kontrol edin">
+    <p>Tarayıcınıza yazın: <code>siteniz.com/robots.txt</code></p>
+    <p>Açılan metinde <code>GPTBot</code>, <code>ClaudeBot</code>,
+    <code>PerplexityBot</code> veya <code>Google-Extended</code> adlarının altında
+    <code>Disallow: /</code> satırı varsa, o bot sitenizi <strong>okuyamıyor</strong>.</p>
+  </div>
+
+  <p>Erişime izin vermek için her bot adının altında <code>Disallow:</code>
+  satırının boş olması yeterli:</p>
+
+<pre><code>User-agent: GPTBot
+Disallow:
+
+User-agent: ClaudeBot
+Disallow:
+
+User-agent: PerplexityBot
+Disallow:
+
+User-agent: Google-Extended
+Disallow:</code></pre>
+
+  <p>Bugün adı bilinen yaklaşık 27 yapay zeka botu var. Kendi sitemizde hepsini
+  tanımlı tutuyoruz.</p>
+
+  <div class="caution">
+    <b>Bu bir tercih meselesidir.</b> İçeriğinizin yapay zeka modellerini eğitmek
+    için kullanılmasını istemiyorsanız engellemek meşru bir karardır — ama o zaman
+    aramalarda görünmemeyi de kabul etmiş olursunuz. İkisi aynı kapıdan geçiyor.
+  </div>
+</article>
+
+<!-- ═══ 3 — ADIM 2 ═══ -->
+<article class="page" id="bolum-3">
+  <div class="folio">03</div>
+  <span class="plate">ADIM 2</span>
+  <h2>Marka kimliğinizi tanımlayın</h2>
+  <p>Taradığımız sitelerin <strong>%83'ünde eksik olan şey buydu</strong> — en büyük
+  tek boşluk. Yapay zeka sitenizi okuduğunda şu soruların cevabını arıyor:
+  <em>Bu kim? Ne yapıyor? Nerede? Nasıl ulaşılır?</em></p>
+  <p>İnsan bu bilgiyi sayfaya bakınca anlar. Makine anlamaz — açıkça yazılması
+  gerekir. Bunun standardı <strong>JSON-LD</strong> denen küçük bir veri bloğudur.</p>
+
+  <div class="verify" data-label="Kendiniz kontrol edin">
+    <p>Sitenizde sağ tık → <em>Sayfa kaynağını görüntüle</em> → <code>Ctrl+F</code>
+    ile <code>application/ld+json</code> arayın.</p>
+    <p>Hiç sonuç çıkmıyorsa marka kimliğiniz tanımlı değil demektir.</p>
+  </div>
+
+<pre><code>&lt;script type="application/ld+json"&gt;
+{
+  "@context": "https://schema.org",
+  "@type": "LocalBusiness",
+  "name": "İşletmenizin Adı",
+  "description": "Ne yaptığınızı bir cümlede anlatın",
+  "url": "https://siteniz.com",
+  "telephone": "+90 ...",
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "...",
+    "addressLocality": "İstanbul",
+    "addressCountry": "TR"
+  }
+}
+&lt;/script&gt;</code></pre>
+
+  <p>Yaygın bir hata: aynı sayfada birbiriyle çelişen <strong>iki farklı kimlik
+  bloğu</strong> bulunması — biri tema varsayılanı, biri sonradan eklenmiş. Makine
+  hangisine inanacağını bilemez ve genelde zayıf olanı okur.</p>
+</article>
+
+<!-- ═══ 4 — ADIM 3 ═══ -->
+<article class="page" id="bolum-4">
+  <div class="folio">04</div>
+  <span class="plate">ADIM 3</span>
+  <h2>llms.txt dosyası ekleyin</h2>
+  <p>Taradığımız sitelerin <strong>%60'ında yoktu.</strong> <code>llms.txt</code>,
+  dil modelleri için yazılmış sade bir özet dosyasıdır: işletmeniz ne yapar, hangi
+  hizmetleri verir, hangi sayfalar önemlidir.</p>
+  <p><code>robots.txt</code> “neyi okuyabilirsin” der; <code>llms.txt</code> ise
+  <strong>“ne anlamalısın”</strong> der.</p>
+
+  <div class="verify" data-label="Kendiniz kontrol edin">
+    <p>Tarayıcınıza yazın: <code>siteniz.com/llms.txt</code></p>
+    <p>404 hatası alıyorsanız dosya yok demektir.</p>
+  </div>
+
+<pre><code># İşletmenizin Adı
+
+&gt; Ne yaptığınızı bir cümlede özetleyin.
+
+## Hizmetler
+- Hizmet A — kısa açıklama
+- Hizmet B — kısa açıklama
+
+## Önemli sayfalar
+- [Hakkımızda](https://siteniz.com/hakkimizda)
+- [İletişim](https://siteniz.com/iletisim)
+
+## İletişim
+Adres, telefon, çalışma saatleri</code></pre>
+
+  <p>Basit bir metin dosyası — kökte durması yeterli. Türkçe ve İngilizce iki bölüm
+  halinde yazmak, yabancı kullanıcıların sorularında da çıkmanızı sağlar.</p>
+</article>
+
+<!-- ═══ 5 — ADIM 4 ═══ -->
+<article class="page" id="bolum-5">
+  <div class="folio">05</div>
+  <span class="plate">ADIM 4</span>
+  <h2>Sık sorulan soruları makine okuyabilsin</h2>
+  <p>Yapay zeka bir kullanıcıya cevap verirken en çok işine yarayan şey,
+  <strong>zaten soru-cevap biçiminde yazılmış</strong> içeriktir — çünkü kullanıcının
+  sorduğu şeye birebir denk gelir.</p>
+  <p>Çoğu sitede SSS sayfası vardır ama sadece görsel olarak: açılır kapanır kutular
+  halinde, makine için işaretlenmemiş.</p>
+
+  <div class="verify" data-label="Kendiniz kontrol edin">
+    <p>SSS sayfanızın kaynağında <code>FAQPage</code> kelimesini arayın.</p>
+    <p>Yoksa sorularınız makine tarafından soru olarak görülmüyor.</p>
+  </div>
+
+<pre><code>&lt;script type="application/ld+json"&gt;
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [{
+    "@type": "Question",
+    "name": "Çalışma saatleriniz nedir?",
+    "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Hafta içi 09:00-18:00, cumartesi 09:00-14:00."
+    }
+  }]
+}
+&lt;/script&gt;</code></pre>
+
+  <p>En az yedi <strong>gerçek</strong> soru ekleyin — uydurma değil, müşterilerinizin
+  sorduğu sorular. Telefonda en çok ne soruluyorsa o listeye girmeli.</p>
+</article>
+
+<!-- ═══ 6 — ADIM 5 ═══ -->
+<article class="page" id="bolum-6">
+  <div class="folio">06</div>
+  <span class="plate">ADIM 5</span>
+  <h2>İçeriği alıntılanabilir yazın</h2>
+  <p>İlk dört adım teknikti. Bu beşincisi <strong>yazım biçimiyle</strong> ilgili ve
+  etkisi en yüksek olanı.</p>
+  <p>Princeton Üniversitesi'nin 2024'te yayımladığı GEO araştırması, aynı içeriğin
+  farklı biçimlerde yazıldığında yapay zeka cevaplarında alıntılanma oranını ölçtü.
+  İki müdahale açık ara öne çıktı:</p>
+
+  <figure>
+    <figcaption>Alıntılanma oranına etkisi</figcaption>
+    <div class="bars">
+      <div class="bar"><div class="lab"><span>Kaynak göstermek</span><b>+%30–115</b></div><div class="track"><div class="fill" style="width:100%"></div></div></div>
+      <div class="bar"><div class="lab"><span>Somut istatistik eklemek</span><b>+%40</b></div><div class="track"><div class="fill" style="width:35%"></div></div></div>
+    </div>
+    <p class="srcnote">Kaynak: Princeton GEO araştırması, 2024.</p>
+  </figure>
+
+  <h3>Bunun yerine</h3>
+  <p style="color:var(--muted)">“Kaliteli hizmet sunuyoruz ve müşteri memnuniyeti
+  bizim için önceliklidir.”</p>
+
+  <h3>Bunu yazın</h3>
+  <p>“2019'dan bu yana İstanbul'da hizmet veriyoruz. Ortalama randevu bekleme
+  süremiz 2 gün. Çalışma saatlerimiz hafta içi 09:00–18:00.”</p>
+
+  <p>İkinci metin daha az “pazarlama” gibi duruyor ve tam da bu yüzden
+  alıntılanabilir: içinde <strong>doğrulanabilir, somut bilgi</strong> var. Yapay
+  zeka belirsiz övgüyü aktaramaz; tarihi ve sayıyı aktarır.</p>
+
+  <div class="caution">
+    <b>Kaçınılması gereken:</b> Anahtar kelime yığmak. Aynı araştırmada bu yöntem
+    tek olumsuz etki gösteren müdahale oldu — hem sıralamayı hem alıntılanmayı
+    düşürüyor.
+  </div>
+</article>
+
+<!-- ═══ 7 — KONTROL LİSTESİ ═══ -->
+<article class="page" id="bolum-7">
+  <div class="folio">07</div>
+  <p class="kicker">Özet</p>
+  <h2>Kendi sitenizi 15 dakikada denetleyin</h2>
+  <p>Aşağıdaki listeyi sırayla geçin. Her madde için tarayıcınızı açıp bakmanız
+  yeterli — hiçbiri teknik bilgi gerektirmiyor.</p>
+
+  <ul class="checklist">
+    <li><span class="tick"></span><span><code>siteniz.com/robots.txt</code> açılıyor ve yapay zeka botları engellenmemiş</span></li>
+    <li><span class="tick"></span><span>Sayfa kaynağında <code>application/ld+json</code> var; içinde işletme adı, adres, telefon geçiyor</span></li>
+    <li><span class="tick"></span><span><code>siteniz.com/llms.txt</code> açılıyor</span></li>
+    <li><span class="tick"></span><span>SSS sayfası <code>FAQPage</code> olarak işaretlenmiş ve en az 7 gerçek soru içeriyor</span></li>
+    <li><span class="tick"></span><span>Ana sayfada belirsiz övgü yerine somut bilgi var: kuruluş yılı, konum, çalışma saatleri, sayılar</span></li>
+    <li><span class="tick"></span><span>Aynı sayfada çelişen iki kimlik bloğu yok</span></li>
+  </ul>
+
+  <p style="margin-top:1.4rem">Altı maddenin hepsi işaretliyse rakiplerinizin çok
+  önündesiniz — taradığımız 60 işletmenin yalnızca <strong>%18'i</strong> bu
+  seviyedeydi.</p>
+</article>
+
+</main>
+
+<!-- ═══════════ KAPANIŞ ═══════════ -->
+<div class="close">
+  <div class="inner">
+    <h2>Ücretsiz Rapor Analizi</h2>
+    <p>Sitenizi 8 başlıkta tarayıp hangi maddede ne eksik olduğunu madde madde
+    çıkarıyoruz. Ücretsiz, satış görüşmesi şartı yok — isterseniz sadece raporu alın.</p>
+    <a class="cta-url" href="https://www.codlinex.com">codlinex.com</a>
+
+    <div class="colophon">
+      CodLinex — işletmeler için yapay zeka tabanlı dijital çözümler · codlinex.com<br>
+      Ölçümler: 21 Ağustos 2026 · 75 site tarandı, 60'ında geçerli sonuç alındı.<br>
+      Princeton GEO araştırması (2024) — kaynak gösterme ve istatistik etkisi.<br>
+      Genel bilgilendirme amaçlıdır; uygulama teknik altyapınıza göre değişebilir.
+    </div>
+  </div>
+</div>
+</div>
+
+<script>
+(function () {
+  var SHEETS_URL = 'https://script.google.com/macros/s/AKfycbwH_GKYYgieldmKlw5HdQkIMsueb0wVrdknbz4z4shw-P9jO6yZrsWcDrzM2iSAoAyP/exec';
+  var KEY = 'codlinex_ekitap_acik';
+  var gate = document.getElementById('gate');
+  var doc = document.getElementById('doc');
+  var qs = new URLSearchParams(location.search);
+
+  function unlock() {
+    gate.style.display = 'none';
+    doc.classList.add('open');
+    document.body.classList.remove('locked');
+  }
+
+  var seen = false;
+  try { seen = localStorage.getItem(KEY) === '1'; } catch (e) { seen = false; }
+  if (seen) { unlock(); } else { document.body.classList.add('locked'); }
+
+  document.getElementById('lead').addEventListener('submit', function (e) {
+    e.preventDefault();
+    var ad = document.getElementById('f-ad').value.trim();
+    var soyad = document.getElementById('f-soyad').value.trim();
+    var email = document.getElementById('f-email').value.trim();
+    var sektor = document.getElementById('f-sektor').value;
+    var err = document.getElementById('err');
+
+    if (!ad || !soyad || !email || email.indexOf('@') < 1 || email.indexOf('.') < 0) {
+      err.style.display = 'block';
+      return;
+    }
+    err.style.display = 'none';
+
+    var btn = document.getElementById('go');
+    btn.disabled = true;
+    btn.textContent = 'A\u00e7\u0131l\u0131yor\u2026';
+
+    var q = new URLSearchParams({
+      firstName: ad,
+      lastName: soyad,
+      email: email,
+      sector: sektor || '(belirtilmedi)',
+      pains: 'ekitap: yapay-zeka-gorunurluk-rehberi',
+      tried: '',
+      confidence: '',
+      goal: qs.get('utm_campaign') || '',
+      otherPain: qs.get('utm_source') || ''
+    });
+    new Image().src = SHEETS_URL + '?' + q.toString();
+
+    try { localStorage.setItem(KEY, '1'); } catch (e) {}
+    setTimeout(unlock, 350);
+  });
+})();
+</script>
+
+</body>
+</html>

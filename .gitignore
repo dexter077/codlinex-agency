@@ -11,3 +11,12 @@ Thumbs.db
 
 # PDF (kaynak dosyalar, repo'ya girmez)
 *.pdf
+
+# Node (middleware.js / api/bot-hit.js dependencies)
+node_modules/
+
+
+# Sirlar — commit edilmez
+.mcp.json
+memory/
+.snapshots/

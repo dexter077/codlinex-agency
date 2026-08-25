@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html class="dark" lang="tr">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Ücretsiz Yapay Zeka Görünürlük Raporu | CodLinex</title>
+<meta name="description" content="Web siteniz ChatGPT, Perplexity ve Google AI'da görünüyor mu? Ücretsiz tarama ile öğrenin."/>
+<meta property="og:title" content="Ücretsiz Yapay Zeka Görünürlük Raporu | CodLinex"/>
+<meta property="og:description" content="Web siteniz ChatGPT, Perplexity ve Google AI'da görünüyor mu? Ücretsiz tarama ile öğrenin."/>
+<meta property="og:image" content="https://www.codlinex.com/og-image.png"/>
+<meta property="og:type" content="website"/>
+<meta name="robots" content="noindex, follow"/>
+<link rel="canonical" href="https://www.codlinex.com/rapor"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800;900&family=Inter:wght@400;500;600&display=swap" rel="stylesheet"/>
+<style>
+  body{font-family:'Inter',sans-serif;background:#0b0f0e;color:#e8ece9}
+  h1,h2,.headline{font-family:'Plus Jakarta Sans',sans-serif}
+  .card{background:#131a18;border:1px solid #223028}
+  .accent{color:#7dc596}
+  ::placeholder{color:#5c6b64}
+  .fade-in{animation:fadeIn .5s ease forwards}
+  @keyframes fadeIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+</style>
+</head>
+<body class="min-h-screen flex flex-col items-center px-5 py-14">
+
+<main class="w-full max-w-lg">
+
+  <div class="text-center mb-8">
+    <div class="inline-block text-[13px] tracking-wide uppercase accent font-semibold mb-3">CodLinex</div>
+    <h1 class="headline text-[28px] sm:text-[34px] font-extrabold leading-tight mb-3">
+      Web siteniz yapay zekaya<br/>görünüyor mu?
+    </h1>
+    <p class="text-[15px] text-[#a9b6b0] leading-relaxed max-w-md mx-auto">
+      ChatGPT, Perplexity ve Google AI hastalara/müşterilere işletme önerirken
+      siteleri okuyup değerlendiriyor. Sitenizin bu değerlendirmeye girip
+      girmediğini <strong class="text-[#e8ece9]">ücretsiz</strong> öğrenin.
+    </p>
+  </div>
+
+  <div id="form-card" class="card rounded-2xl p-6 sm:p-7">
+    <form id="lead-form" class="space-y-3.5">
+      <div>
+        <label class="block text-[13px] text-[#a9b6b0] mb-1.5">Web siteniz</label>
+        <input id="website" type="text" required placeholder="ornek.com.tr"
+               class="w-full rounded-lg bg-[#0b0f0e] border border-[#223028] px-3.5 py-2.5 text-[15px] focus:border-[#7dc596] focus:ring-0 outline-none"/>
+      </div>
+      <div>
+        <label class="block text-[13px] text-[#a9b6b0] mb-1.5">E-posta adresiniz</label>
+        <input id="email" type="email" required placeholder="ornek@isletmeniz.com"
+               class="w-full rounded-lg bg-[#0b0f0e] border border-[#223028] px-3.5 py-2.5 text-[15px] focus:border-[#7dc596] focus:ring-0 outline-none"/>
+      </div>
+      <div>
+        <label class="block text-[13px] text-[#a9b6b0] mb-1.5">İşletme adı <span class="text-[#5c6b64]">(opsiyonel)</span></label>
+        <input id="business" type="text" placeholder="İşletmenizin adı"
+               class="w-full rounded-lg bg-[#0b0f0e] border border-[#223028] px-3.5 py-2.5 text-[15px] focus:border-[#7dc596] focus:ring-0 outline-none"/>
+      </div>
+      <p id="form-error" class="text-[13px] text-red-400 hidden">Lütfen geçerli bir web sitesi ve e-posta girin.</p>
+      <button type="submit" id="submit-btn"
+              class="w-full rounded-lg bg-[#7dc596] text-[#0b0f0e] font-bold text-[15px] py-3 hover:bg-[#8fd1a5] transition">
+        Ücretsiz Raporumu İste
+      </button>
+      <p class="text-[12px] text-[#5c6b64] text-center leading-relaxed">
+        E-postanızı yalnızca raporu göndermek için kullanırız, paylaşmayız.
+      </p>
+    </form>
+  </div>
+
+  <div id="thanks-card" class="card rounded-2xl p-7 text-center hidden fade-in">
+    <div class="text-[40px] mb-3">✅</div>
+    <h2 class="headline text-[20px] font-bold mb-2">Talebiniz alındı</h2>
+    <p class="text-[14px] text-[#a9b6b0] leading-relaxed">
+      Taramayı başlatıyoruz. Raporunuz 1 iş günü içinde e-posta adresinize
+      gönderilecek.
+    </p>
+  </div>
+
+  <div class="mt-9 grid grid-cols-3 gap-3 text-center">
+    <div>
+      <div class="text-[20px] mb-1">🔍</div>
+      <div class="text-[12px] text-[#a9b6b0] leading-tight">AI okunabilirlik<br/>taraması</div>
+    </div>
+    <div>
+      <div class="text-[20px] mb-1">📋</div>
+      <div class="text-[12px] text-[#a9b6b0] leading-tight">Madde madde<br/>eksik listesi</div>
+    </div>
+    <div>
+      <div class="text-[20px] mb-1">🆓</div>
+      <div class="text-[12px] text-[#a9b6b0] leading-tight">Tamamen<br/>ücretsiz</div>
+    </div>
+  </div>
+
+  <p class="mt-10 text-center text-[12px] text-[#5c6b64]">
+    <a href="https://www.codlinex.com" class="hover:text-[#7dc596]">CodLinex</a> —
+    işletmeler için yapay zeka tabanlı dijital çözümler
+  </p>
+
+</main>
+
+<script>
+  // Aynı Google Sheets webhook'u kullanılıyor (audit.html'de kanıtlanmış yol) —
+  // yeni bir backend/ortam değişkeni gerekmiyor. Farklı bir sayfadan geldiğini
+  // ayırt etmek için source alanı eklendi; sheet'te ayrı sütun olarak
+  // görünmeyebilir, mevcut Apps Script'in alan eşlemesine bağlı.
+  const SHEETS_URL = 'https://script.google.com/macros/s/AKfycbwH_GKYYgieldmKlw5HdQkIMsueb0wVrdknbz4z4shw-P9jO6yZrsWcDrzM2iSAoAyP/exec';
+
+  const params = new URLSearchParams(location.search);
+  const utmSource = params.get('utm_source') || '';
+  const utmCampaign = params.get('utm_campaign') || '';
+
+  document.getElementById('lead-form').addEventListener('submit', function (e) {
+    e.preventDefault();
+    const website = document.getElementById('website').value.trim();
+    const email = document.getElementById('email').value.trim();
+    const business = document.getElementById('business').value.trim();
+    const err = document.getElementById('form-error');
+
+    if (!website || !email || !email.includes('@')) {
+      err.classList.remove('hidden');
+      return;
+    }
+    err.classList.add('hidden');
+
+    const btn = document.getElementById('submit-btn');
+    btn.disabled = true;
+    btn.textContent = 'Gönderiliyor...';
+
+    const q = new URLSearchParams({
+      firstName: business || '',
+      lastName: '',
+      email: email,
+      sector: 'landing-rapor',
+      pains: website,
+      tried: '',
+      confidence: '',
+      goal: utmCampaign,
+      otherPain: utmSource
+    });
+    new Image().src = SHEETS_URL + '?' + q.toString();
+
+    setTimeout(function () {
+      document.getElementById('form-card').classList.add('hidden');
+      document.getElementById('thanks-card').classList.remove('hidden');
+    }, 500);
+  });
+</script>
+
+</body>
+</html>

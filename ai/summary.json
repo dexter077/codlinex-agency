@@ -5,7 +5,15 @@
   "description_tr": "CodLinex, küçük ve orta ölçekli işletmeler için özel AI otomasyon sistemleri kuran bir yapay zeka ajansıdır. Müşteri desteği, lead takibi, randevu yönetimi ve raporlamayı otomatize ederek haftada 20+ saat tasarruf sağlıyoruz.",
   "email": "info@codlinex.com",
   "contact": "https://www.codlinex.com/#contact",
-  "lastModified": "2026-08-01",
+  "location": {
+    "locality": "Missouri City",
+    "region": "TX",
+    "postalCode": "77489",
+    "country": "US",
+    "serviceArea": "Houston Metro, United States"
+  },
+  "phone": "+1-917-933-5032",
+  "lastModified": "2026-09-01",
   "areaServed": [
     "United States",
     "Turkey"

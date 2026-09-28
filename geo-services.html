@@ -56,11 +56,15 @@
   "areaServed": { "@type": "Country", "name": "United States" },
   "url": "https://www.codlinex.com/geo-services",
   "offers": {
-    "@type": "AggregateOffer",
+    "@type": "Offer",
     "priceCurrency": "USD",
-    "lowPrice": "499",
-    "highPrice": "1299",
-    "offerCount": "3"
+    "price": "299",
+    "priceSpecification": {
+      "@type": "UnitPriceSpecification",
+      "price": "299",
+      "priceCurrency": "USD",
+      "unitText": "MONTH"
+    }
   }
 }
 </script>
@@ -156,55 +160,27 @@
 
   <div class="text-center mb-12">
     <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-surface-container-high border border-primary-container/10 mb-5">
-      <span class="text-xs font-bold text-primary-container tracking-widest uppercase">Monthly Packages</span>
+      <span class="text-xs font-bold text-primary-container tracking-widest uppercase">Launch Pricing</span>
     </div>
-    <h2 class="text-3xl md:text-4xl font-black font-headline text-white mb-4">Three GEO packages</h2>
-    <p class="text-slate-400 text-sm md:text-base max-w-xl mx-auto">Which tier fits depends on your GEO score. Start with a
-      <a href="/audit" class="text-[#7dc596]">free score</a> or a $299 Deep GEO Audit — the $299 is credited to your first month.</p>
+    <h2 class="text-3xl md:text-4xl font-black font-headline text-white mb-4">One GEO package. $299/mo.</h2>
+    <p class="text-slate-400 text-sm md:text-base max-w-xl mx-auto">Everything included, one price. Start with a
+      <a href="/audit" class="text-[#7dc596]">free score</a> or a $299 Deep GEO Audit — the $299 is credited to your first month, so your first month is free.</p>
   </div>
 
-  <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+  <div class="max-w-2xl mx-auto">
 
-    <div class="bg-surface rounded-3xl p-8 border border-white/5 hover:border-primary-container/20 transition-all flex flex-col">
-      <span class="text-xs font-bold text-primary-container tracking-widest uppercase mb-4">Starter</span>
-      <div class="text-4xl font-black text-white font-headline mb-2">$499<span class="text-base text-slate-400 font-normal">/mo</span></div>
-      <p class="text-slate-400 text-sm leading-relaxed mb-6" style="min-height:60px">For sites already in the Good band (68–85) — infrastructure exists, needs tracking and refinement.</p>
-      <ul class="space-y-3 mb-8 flex-1">
+    <div class="bg-surface rounded-3xl p-8 md:p-10 border border-primary-container/25 ring-1 ring-primary-container/10 glow-green-sm relative flex flex-col">
+      <span class="absolute px-3 py-1 rounded-full text-xs font-bold text-[#08080a] bg-[#7dc596]" style="top:-14px;left:50%;transform:translateX(-50%);white-space:nowrap">FOUNDER PRICING</span>
+      <span class="text-xs font-bold text-primary-container tracking-widest uppercase mb-4 mt-2">GEO Package</span>
+      <div class="text-5xl font-black text-white font-headline mb-2">$299<span class="text-base text-slate-400 font-normal">/mo</span></div>
+      <p class="text-slate-400 text-sm leading-relaxed mb-6">Launch pricing for early clients, locked in for as long as you stay — it rises as we grow. Full technical build, citation-ready content, and weekly AI visibility tracking, regardless of your starting GEO score.</p>
+      <ul class="grid sm:grid-cols-2 gap-x-6 gap-y-3 mb-8 flex-1">
         <li class="flex items-start gap-2 text-xs text-slate-400"><span class="text-primary-container text-sm mt-0.5">✓</span> <span>Full technical GEO audit — 8 categories, 0–100 score, competitor benchmark</span></li>
         <li class="flex items-start gap-2 text-xs text-slate-400"><span class="text-primary-container text-sm mt-0.5">✓</span> <span>Technical fix: robots.txt (27 AI bots), llms.txt, Schema JSON-LD, AI discovery files</span></li>
-        <li class="flex items-start gap-2 text-xs text-slate-400"><span class="text-primary-container text-sm mt-0.5">✓</span> <span>Monthly automated AI visibility tracking — Google + Perplexity</span></li>
-        <li class="flex items-start gap-2 text-xs text-slate-400"><span class="text-primary-container text-sm mt-0.5">✓</span> <span>Monthly delta report: visibility %, citation position, sentiment</span></li>
-      </ul>
-      <a href="https://calendly.com/ecomlinex/30min" target="_blank" rel="noopener noreferrer"
-         class="inline-block text-center text-sm font-semibold px-6 py-3 rounded-xl text-[#08080a] bg-[#7dc596] hover:bg-[#92d4a8] transition-colors no-underline">Book a Strategy Call</a>
-    </div>
-
-    <div class="bg-surface rounded-3xl p-8 border border-primary-container/25 ring-1 ring-primary-container/10 hover:border-primary-container/40 transition-all glow-green-sm relative flex flex-col">
-      <span class="absolute px-3 py-1 rounded-full text-xs font-bold text-[#08080a] bg-[#7dc596]" style="top:-14px;left:50%;transform:translateX(-50%);white-space:nowrap">MOST POPULAR</span>
-      <span class="text-xs font-bold text-primary-container tracking-widest uppercase mb-4 mt-2">Growth</span>
-      <div class="text-4xl font-black text-white font-headline mb-2">$799<span class="text-base text-slate-400 font-normal">/mo</span></div>
-      <p class="text-slate-400 text-sm leading-relaxed mb-6" style="min-height:60px">For Foundation-band sites (36–67) — technical basics need pairing with citation-ready content.</p>
-      <ul class="space-y-3 mb-8 flex-1">
-        <li class="flex items-start gap-2 text-xs text-slate-400"><span class="text-primary-container text-sm mt-0.5">✓</span> <span>Everything in Starter</span></li>
         <li class="flex items-start gap-2 text-xs text-slate-400"><span class="text-primary-container text-sm mt-0.5">✓</span> <span>Citation-optimized content — sourced statistics, expert quotes, answer-first structure</span></li>
-        <li class="flex items-start gap-2 text-xs text-slate-400"><span class="text-primary-container text-sm mt-0.5">✓</span> <span>Weekly automated tracking — adds ChatGPT + Gemini (4 engines total)</span></li>
-        <li class="flex items-start gap-2 text-xs text-slate-400"><span class="text-primary-container text-sm mt-0.5">✓</span> <span>Perplexity-priority acceleration (13.05% citation rate vs ChatGPT's 0.59%)</span></li>
-        <li class="flex items-start gap-2 text-xs text-slate-400"><span class="text-primary-container text-sm mt-0.5">✓</span> <span>Monthly strategy call</span></li>
-      </ul>
-      <a href="https://calendly.com/ecomlinex/30min" target="_blank" rel="noopener noreferrer"
-         class="inline-block text-center text-sm font-semibold px-6 py-3 rounded-xl text-[#08080a] bg-[#7dc596] hover:bg-[#92d4a8] transition-colors no-underline">Book a Strategy Call</a>
-    </div>
-
-    <div class="bg-surface rounded-3xl p-8 border border-white/5 hover:border-primary-container/20 transition-all flex flex-col">
-      <span class="text-xs font-bold text-primary-container tracking-widest uppercase mb-4">Authority</span>
-      <div class="text-4xl font-black text-white font-headline mb-2">$1,299<span class="text-base text-slate-400 font-normal">/mo</span></div>
-      <p class="text-slate-400 text-sm leading-relaxed mb-6" style="min-height:60px">For Critical-band sites (0–35) — no AI-visible infrastructure yet, full build required.</p>
-      <ul class="space-y-3 mb-8 flex-1">
-        <li class="flex items-start gap-2 text-xs text-slate-400"><span class="text-primary-container text-sm mt-0.5">✓</span> <span>Everything in Growth</span></li>
-        <li class="flex items-start gap-2 text-xs text-slate-400"><span class="text-primary-container text-sm mt-0.5">✓</span> <span>Full AI discovery layer: summary.json, faq.json, service.json, .well-known/ai.json</span></li>
+        <li class="flex items-start gap-2 text-xs text-slate-400"><span class="text-primary-container text-sm mt-0.5">✓</span> <span>Weekly automated AI visibility tracking — all 4 engines (Google, Perplexity, ChatGPT, Gemini)</span></li>
         <li class="flex items-start gap-2 text-xs text-slate-400"><span class="text-primary-container text-sm mt-0.5">✓</span> <span>Brand entity building — LinkedIn, Wikidata, Crunchbase knowledge-graph signals</span></li>
-        <li class="flex items-start gap-2 text-xs text-slate-400"><span class="text-primary-container text-sm mt-0.5">✓</span> <span>Expanded competitor tracking + AI Overview / share-of-model reporting</span></li>
-        <li class="flex items-start gap-2 text-xs text-slate-400"><span class="text-primary-container text-sm mt-0.5">✓</span> <span>Quarterly strategy session, priority support</span></li>
+        <li class="flex items-start gap-2 text-xs text-slate-400"><span class="text-primary-container text-sm mt-0.5">✓</span> <span>Monthly strategy call + monthly delta report</span></li>
       </ul>
       <a href="https://calendly.com/ecomlinex/30min" target="_blank" rel="noopener noreferrer"
          class="inline-block text-center text-sm font-semibold px-6 py-3 rounded-xl text-[#08080a] bg-[#7dc596] hover:bg-[#92d4a8] transition-colors no-underline">Book a Strategy Call</a>
@@ -212,7 +188,7 @@
 
   </div>
 
-  <p class="text-center text-xs text-slate-500 mt-8">Already fully optimized? Ask about Maintenance ($497/mo) — tracking and upkeep only. No contracts on any tier; cancel anytime.</p>
+  <p class="text-center text-xs text-slate-500 mt-8">Already fully optimized? Ask about Maintenance ($497/mo) — tracking and upkeep only. No contract; cancel anytime.</p>
 
 </section>
 

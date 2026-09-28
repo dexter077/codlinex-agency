@@ -3,6 +3,14 @@
   "url": "https://www.codlinex.com",
   "description": "CodLinex is an AI automation agency building custom AI agent systems for US businesses. We automate operations and provide GEO optimization for AI search visibility.",
   "contact": "info@codlinex.com",
+  "location": {
+    "locality": "Missouri City",
+    "region": "TX",
+    "postalCode": "77489",
+    "country": "US",
+    "serviceArea": "Houston Metro, United States"
+  },
+  "phone": "+1-917-933-5032",
   "ai_endpoints": {
     "summary": "https://www.codlinex.com/ai/summary.json",
     "faq": "https://www.codlinex.com/ai/faq.json",
@@ -11,5 +19,8 @@
   "llms_txt": "https://www.codlinex.com/llms.txt",
   "robots_txt": "https://www.codlinex.com/robots.txt",
   "crawl_policy": "allow-all-ai-bots",
-  "languages": ["en-US", "tr-TR"]
+  "languages": [
+    "en-US",
+    "tr-TR"
+  ]
 }

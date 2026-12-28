@@ -59,8 +59,8 @@
   </h1>
   <p class="text-secondary max-w-xl mx-auto mb-8 text-[15px] leading-relaxed">
     When your customers ask ChatGPT or Perplexity who to buy from, AI names <strong class="text-white">one</strong> business.
-    60% of sites are invisible to it — and whoever AI already cites keeps winning. See exactly where you stand,
-    and who's beating you, in 15 seconds.
+    This free scan shows in seconds whether AI engines can read your site,
+    and what to fix first.
   </p>
 
   <form id="audit-form" class="flex flex-col sm:flex-row gap-3 max-w-xl mx-auto">
@@ -95,7 +95,7 @@
         </div>
       </div>
       <div class="text-center sm:text-left flex-1">
-        <p class="text-xs uppercase tracking-widest text-outline mb-1">AI Visibility Score</p>
+        <p class="text-xs uppercase tracking-widest text-outline mb-1">AI Readiness Score</p>
         <h2 id="result-domain" class="font-headline text-xl font-bold mb-1">—</h2>
         <p id="result-rating" class="text-[14px] text-secondary"></p>
       </div>
@@ -148,13 +148,6 @@
   const runBtn = document.getElementById('run-btn');
   const err = document.getElementById('form-error');
 
-  const CHECK_META = {
-    robots:  { icon: '🤖', name: 'AI bot access' },
-    llms:    { icon: '📄', name: 'llms.txt' },
-    schema:  { icon: '🔖', name: 'Structured data' },
-    content: { icon: '📝', name: 'Answer-ready content' },
-    https:   { icon: '🔒', name: 'Secure (HTTPS)' },
-  };
 
   form.addEventListener('submit', async (e) => {
     e.preventDefault();
@@ -167,11 +160,15 @@
     try {
       const res = await fetch('/api/analyze?url=' + encodeURIComponent(url));
       const data = await res.json();
-      if (!res.ok || !data.checks) throw new Error(data.error || 'error');
+      if (!res.ok || !data.categories) throw new Error(data.error || 'error');
       render(data);
       lastAudit = { url: data.domain || url, score: data.score };
-    } catch (_) {
-      err.textContent = "Couldn't reach that site — check the URL and try again.";
+    } catch (error) {
+      err.textContent = error.message === 'password_protected'
+        ? 'That site is behind a password page, so AI engines cannot read it either. Open it and scan again.'
+        : error.message === 'rate_limited'
+          ? 'Too many scans — wait a minute and try again.'
+          : "Couldn't reach that site, so there is no score. Check the URL and try again.";
       err.classList.remove('hidden');
     } finally {
       runBtn.disabled = false;
@@ -201,22 +198,26 @@
     const step = () => { cur += Math.max(1, Math.round(target / 30)); if (cur >= target) cur = target; numEl.textContent = cur; if (cur < target) requestAnimationFrame(step); };
     step();
 
-    // checks
+    // checks — details can echo text from the scanned site, so build with textContent
     const wrap = document.getElementById('checks');
     wrap.innerHTML = '';
-    for (const [key, meta] of Object.entries(CHECK_META)) {
-      const c = data.checks[key]; if (!c) continue;
-      const ok = c.pass === true, warn = c.pass === null;
-      const dot = ok ? 'bg-primary-container' : warn ? 'bg-yellow-400' : 'bg-red-400';
-      const el = document.createElement('div');
-      el.className = 'flex items-start gap-3 rounded-xl border border-white/8 bg-surface-container/60 p-3.5';
-      el.innerHTML =
-        '<span class="text-lg leading-none mt-0.5">' + meta.icon + '</span>' +
-        '<div class="min-w-0"><div class="flex items-center gap-2"><span class="text-[13.5px] font-semibold">' + meta.name + '</span>' +
-        '<span class="inline-block h-1.5 w-1.5 rounded-full ' + dot + '"></span></div>' +
-        '<p class="text-[12px] text-muted leading-snug mt-0.5">' + c.label + '</p></div>';
-      wrap.appendChild(el);
-    }
+    const DOTS = { pass: 'bg-primary-container', warn: 'bg-yellow-400', fail: 'bg-red-400' };
+    const add = (parent, tag, className, text) => {
+      const node = document.createElement(tag);
+      node.className = className;
+      if (text) node.textContent = text;
+      parent.appendChild(node);
+      return node;
+    };
+    data.categories.forEach((c) => {
+      const card = add(wrap, 'div', 'rounded-xl border border-white/8 bg-surface-container/60 p-3.5');
+      const head = add(card, 'div', 'flex items-center gap-2');
+      add(head, 'span', 'inline-block h-1.5 w-1.5 rounded-full shrink-0 ' + (DOTS[c.status] || DOTS.fail));
+      add(head, 'span', 'text-[13.5px] font-semibold flex-1', c.label.en);
+      add(head, 'span', 'text-[12px] text-outline', c.score + '/' + c.max);
+      add(card, 'p', 'text-[12px] text-muted leading-snug mt-1 break-words', c.detail.en);
+      if (c.fix) add(card, 'p', 'text-[12px] text-secondary leading-snug mt-1.5', '→ ' + c.fix.en);
+    });
     results.scrollIntoView({ behavior: 'smooth', block: 'start' });
   }
 
